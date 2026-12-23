@@ -1,6 +1,6 @@
 # Methodik
 
-**Stand: 21.12.2026**
+**Stand: 23.12.2026**
 
 Diese Datei beschreibt den Rechenweg von den Parametern in [`config/design.json`](config/design.json) und den Referenzwerten in [`data/referenzwerte.json`](data/referenzwerte.json) bis zu den Tabellen in `results/tables/`. Die Rechnung ist symmetrisch je Phase auf der 400-V-Seite. Sie ist eine Modellstudie für die technische Vorplanung eines fiktiven metallverarbeitenden Betriebs mit 20-kV-Anschluss.
 
@@ -17,7 +17,7 @@ Diese Datei beschreibt den Rechenweg von den Parametern in [`config/design.json`
 | Sensitivität | `src/energieverteilung/study.py` | `sensitivity.csv` |
 | Grafiken und Berichte | `scripts/presentation.py` | `results/figures/`, `results/reports/` |
 
-`scripts/reproduce.py` erzeugt die Tabellen und danach Grafiken und Berichte. Die Berichte übernehmen jede Zahl aus der Konfiguration, den Referenzwerten oder den Ergebnistabellen (`scripts/report_values.py`); ihre Aussagen werden vor dem Schreiben gegen die Tabellen geprüft. `scripts/verify_delivery.py` startet die Tests, prüft die Zahlen im README gegen die Tabellen und vergleicht die ausgelieferten Dateien mit den Prüfsummen in `results/delivery.json`.
+`scripts/reproduce.py` erzeugt die Tabellen und danach Grafiken und Berichte. Die Zahlen in den Berichten stammen aus der Konfiguration, den Referenzwerten und den Ergebnistabellen (`scripts/report_values.py`). `scripts/verify_delivery.py` startet die Tests und vergleicht die Ergebnisdateien mit den Prüfsummen in `results/delivery.json`.
 
 ## Regelwerke und Grenzwerte
 

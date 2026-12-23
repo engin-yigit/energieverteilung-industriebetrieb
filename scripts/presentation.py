@@ -130,12 +130,12 @@ pages = [
             ("sub", "Fragestellung"),
             (
                 "text",
-                f"Ein Fachplaner legt für einen metallverarbeitenden Betrieb im Zweischichtbetrieb die Niederspannungs-Hauptverteilung an einem 20-kV-Anschluss aus. Die gemeinsame Spitzenlast der zehn Verbrauchergruppen beträgt {v['p_total']} kW. Zur Wahl stehen Variante A mit einem Transformator ({v['kva_a']} kVA) und Variante B mit zwei Transformatoren ({v['kva_b']} kVA je Abschnitt) und offener Kupplung. Gefragt ist, welche Variante bei Ausfall eines Transformators die Lastklassen K1 und K2 weiter versorgt.",
+                f"Für einen metallverarbeitenden Betrieb mit zwei Schichten und einem 20-kV-Anschluss wird die Niederspannungs-Hauptverteilung geplant. Die zehn Verbrauchergruppen kommen zusammen auf eine Spitzenlast von {v['p_total']} kW. Variante A sieht einen Transformator mit {v['kva_a']} kVA vor, Variante B zwei Transformatoren mit je {v['kva_b']} kVA und eine offene Kupplung. Die Studie untersucht, ob die Lastklassen K1 und K2 weiter versorgt werden, wenn ein Transformator ausfällt.",
             ),
             ("sub", "Ergebnis"),
             (
                 "text",
-                f"Beide Varianten versorgen die Spitzenlast im Normalbetrieb innerhalb der Planungsgrenzen. Fällt in A der Transformator aus, steht der ganze Betrieb. In B übernimmt der verbleibende Transformator nach Abwurf von K3 ({v['shed_kw']} kW) über die Kupplung {v['p_b1']} kW, das sind {v['share_b1']} % der Spitzenlast, bei {v['load_b1']} % Auslastung. Ohne Lastabwurf läge die Auslastung bei {v['load_bfull']} %; dieser Fall ist nicht zulässig. Müssen K1 und K2 weiterlaufen, ist B die geeignete Variante. Dürfen bei einem Transformatorausfall alle Lasten ausfallen, genügt A.",
+                f"Im Normalbetrieb reichen beide Varianten für die Spitzenlast aus. Fällt in Variante A der Transformator aus, steht der ganze Betrieb still. In Variante B wird in diesem Fall zuerst die Lastklasse K3 ({v['shed_kw']} kW) abgeworfen. Danach versorgt der verbleibende Transformator über die Kupplung K1 und K2 mit zusammen {v['p_b1']} kW, also {v['share_b1']} % der Spitzenlast. Er ist dabei zu {v['load_b1']} % ausgelastet. Ohne Lastabwurf wären es {v['load_bfull']} %, was nicht zulässig ist. Müssen K1 und K2 weiterlaufen, ist Variante B die richtige Wahl. Darf der Betrieb bei einem Transformatorausfall stillstehen, genügt Variante A.",
             ),
             (
                 "table",
@@ -176,11 +176,11 @@ pages = [
                 "image",
                 "auslastung",
                 145,
-                f"Transformatorauslastung je Betriebsfall; die goldfarbenen Linien markieren die Planungsgrenzen von {v['limit_normal']} % und {v['limit_reserve']} %",
+                f"Transformatorauslastung je Betriebsfall. Die goldfarbenen Linien markieren die Planungsgrenzen von {v['limit_normal']} % und {v['limit_reserve']} %",
             ),
             (
                 "text",
-                "Modellstudie für die technische Vorplanung mit synthetischer Lastliste und angenommenen Schaltgeräten. Selektivität mit Herstellerdaten, Motoranlauf, Oberschwingungen und Kosten sind nicht untersucht.",
+                "Modellstudie auf dem Stand einer technischen Vorplanung. Lastliste und Schaltgerätedaten sind Annahmen. Die Selektivität mit Herstellerdaten, der Motoranlauf, Oberschwingungen und Kosten wurden nicht untersucht.",
                 9,
             ),
         ],
@@ -190,7 +190,7 @@ pages = [
         [
             (
                 "text",
-                "Betrieb, Lasten und Schaltgeräte sind Modelle. Kennwerte aus Quellen sind mit der Quelle genannt, alle übrigen Werte sind Annahmen der Studie.",
+                "Der Betrieb, seine Lasten und die Schaltgeräte sind frei gewählt. Stammt ein Kennwert aus einer Quelle, ist sie in der Tabelle genannt. Alle übrigen Werte sind Annahmen.",
             ),
             (
                 "table",
@@ -248,7 +248,7 @@ pages = [
             ),
             (
                 "text",
-                "Die Lastklassen sind: K1 fährt den Prozess kontrolliert herunter, K2 hält die Hauptproduktion aufrecht, K3 wird vor dem Schließen der Kupplung abgeworfen.",
+                "Zu K1 gehören die Lasten, die für das kontrollierte Herunterfahren des Prozesses nötig sind. K2 hält die Hauptproduktion aufrecht. K3 wird abgeworfen, bevor die Kupplung schließt.",
             ),
         ],
     ),
@@ -275,12 +275,12 @@ pages = [
             ("sub", "Leistungsbilanz"),
             (
                 "text",
-                f"Vor der Kompensation ergeben sich {v['p_total']} kW und {v['q_total']} kvar. Die Kompensation liefert im Normalbetrieb {v['qc_a0']} kvar und nach dem Lastabwurf {v['qc_b1']} kvar. Der Leistungsfaktor an der Quelle beträgt dann {v['pf_b1']}.",
+                f"Ohne Kompensation ergeben sich {v['p_total']} kW und {v['q_total']} kvar. Die Kompensation liefert im Normalbetrieb {v['qc_a0']} kvar und nach dem Lastabwurf {v['qc_b1']} kvar. Der Leistungsfaktor an der Quelle liegt dann bei {v['pf_b1']}.",
             ),
             ("sub", "Auswahl"),
             (
                 "text",
-                f"Gewählt wird die kleinste Transformatorleistung, die alle Grenzen einhält. Bei A überschreitet ein {v['kva_a_small']}-kVA-Transformator mit {v['load_a_small']} % die Grenze von {v['limit_normal']} %. Bei B führt {v['kva_b_small']} kVA im Normalbetrieb zu {v['load_b_small']} % und nach dem Ausfall zu {v['load_b_small_b1']} % Auslastung. Die Verlustwerte enthalten nur die Serienimpedanzen im betrachteten Betriebspunkt; Leerlaufverluste und Jahreskosten sind nicht bewertet.",
+                f"Gewählt wurde jeweils die kleinste Transformatorleistung, die alle Grenzen einhält. Für Variante A wäre die nächstkleinere Größe mit {v['kva_a_small']} kVA zu knapp, denn sie käme im Normalbetrieb auf {v['load_a_small']} % statt der zulässigen {v['limit_normal']} %. Mit 2 × {v['kva_b_small']} kVA läge Variante B im Normalbetrieb bei {v['load_b_small']} % und nach dem Ausfall bei {v['load_b_small_b1']} %. Die Verluste enthalten nur den Anteil der Serienimpedanzen im jeweiligen Betriebspunkt. Leerlaufverluste und Jahreskosten wurden nicht bewertet.",
             ),
         ],
     ),
@@ -291,11 +291,11 @@ pages = [
                 "image",
                 "einlinie",
                 175,
-                "Variante B im Normalbetrieb; Quadrate kennzeichnen Schaltgeräte",
+                "Variante B im Normalbetrieb. Quadrate kennzeichnen Schaltgeräte",
             ),
             (
                 "text",
-                "Bei einem Ausfall ist zuerst der betroffene Transformator auf beiden Seiten zu trennen. Die Kupplung darf nur bei fehlerfreier Sammelschiene und nach dem Abwurf von K3 schließen. Höchstens zwei der drei Schalter Q1, Q2 und QK sind geschlossen.",
+                "Fällt ein Transformator aus, wird er zuerst auf beiden Seiten getrennt. Die Kupplung darf erst schließen, wenn die Sammelschiene fehlerfrei und K3 abgeworfen ist. Von den drei Schaltern Q1, Q2 und QK sind nie mehr als zwei geschlossen.",
             ),
             (
                 "table",
@@ -318,11 +318,11 @@ pages = [
             ),
             (
                 "text",
-                f"Hauptleitung A: {v['n_main_a']} × {v['area_main_a']} mm² je Phase; B: {v['n_main_b']} × {v['area_main_b']} mm² je Transformator. Einen Fehler auf der Hauptleitung schaltet der Mittelspannungsschutz nach {v['t_main']} s ab ({v['t_lv']} s Einspeiseschalter plus {v['grading']} s Staffelzeit). In A ergibt das {v['stress_a']} kA²s; {v['area_main_a']} mm² vertragen {v['thermal_a']} kA²s, {v['area_240']} mm² mit {v['thermal_240']} kA²s reichen nicht. Ein Schienenverteiler ist als Alternative zu prüfen.",
+                f"Die Hauptleitung besteht in A aus {v['n_main_a']} × {v['area_main_a']} mm² je Phase und in B aus {v['n_main_b']} × {v['area_main_b']} mm² je Transformator. Einen Fehler auf dieser Leitung schaltet der Mittelspannungsschutz nach {v['t_main']} s ab ({v['t_lv']} s Einspeiseschalter plus {v['grading']} s Staffelzeit). In A wird die Leitung dabei mit {v['stress_a']} kA²s beansprucht. Der gewählte Querschnitt von {v['area_main_a']} mm² verträgt {v['thermal_a']} kA²s, {v['area_240']} mm² wären mit {v['thermal_240']} kA²s zu wenig. Als Alternative käme ein Schienenverteiler infrage.",
             ),
             (
                 "text",
-                f"Bei vier gebündelten Stromkreisen (Faktor {v['group_tight']}) wären in A {v['req_a']} statt {v['n_main_a']} und in B {v['req_b']} statt {v['n_main_b']} Parallelleiter nötig, die Abgänge II / K2 und I / K3 reichen dann nicht aus. Bei {v['ambient_hot']} (Faktor {v['hot_factor']}) gilt dasselbe für II / K2 ({v['iz_hot_22']} A statt {v['ir_22']} A) und I / K3 ({v['iz_hot_13']} A statt {v['ir_13']} A). Die Verlegebedingungen sind in der Ausführungsplanung zu prüfen.",
+                f"Liegen vier Stromkreise gebündelt (Faktor {v['group_tight']}), braucht A {v['req_a']} statt {v['n_main_a']} und B {v['req_b']} statt {v['n_main_b']} Parallelleiter. Die Abgänge II / K2 und I / K3 wären dann zu schwach. Dasselbe gilt bei {v['ambient_hot']} (Faktor {v['hot_factor']}): II / K2 verträgt nur noch {v['iz_hot_22']} A bei {v['ir_22']} A Einstellstrom, I / K3 noch {v['iz_hot_13']} A bei {v['ir_13']} A. In der Ausführungsplanung müssen die Verlegebedingungen deshalb geprüft werden.",
             ),
         ],
     ),
@@ -331,7 +331,7 @@ pages = [
         [
             (
                 "text",
-                f"Die Kupplung führt je nach Transferrichtung {v['qk_b1a']} oder {v['qk_b1b']} A und bleibt unter ihrer Einstellung von {v['ir_qk']} A. Der verbleibende Transformator begrenzt das Wachstum von K1 und K2.",
+                f"Je nachdem, welcher Transformator ausfällt, fließen {v['qk_b1a']} oder {v['qk_b1b']} A über die Kupplung. Eingestellt ist sie auf {v['ir_qk']} A. Wie viel zusätzliche Last K1 und K2 noch vertragen, hängt deshalb allein vom verbleibenden Transformator ab.",
             ),
             (
                 "table",
@@ -362,11 +362,11 @@ pages = [
             ),
             (
                 "text",
-                f"Weil kₛ höchstens {v['ks_max']} werden kann, wachsen K1 und K2 bei {v['ks_step_pct']} % höherer Gleichzeitigkeit nur um {v['growth_ks']} %; die Auslastung erreicht {v['load_ks']} %. Bei {v['demand_step_pct']} % mehr Leistung übersteigt der Transformatorstrom mit {v['load_growth']} % den Nennwert. Schon im Normalbetrieb überschreiten bei höherer Gleichzeitigkeit einzelne Abgänge ihren Einstellstrom (A {v['feed_ks_a']} %, B {v['feed_ks_b']} %), und B erreicht {v['load_ks_b0']} % Auslastung. Die Abgänge wären dann neu auszulegen.",
+                f"Steigt die Gleichzeitigkeit um {v['ks_step_pct']} %, nehmen K1 und K2 nur um {v['growth_ks']} % zu, weil kₛ höchstens {v['ks_max']} werden kann. Der Transformator ist dann zu {v['load_ks']} % ausgelastet. Bei {v['demand_step_pct']} % mehr Leistung ist er mit {v['load_growth']} % überlastet. Eine höhere Gleichzeitigkeit macht sich auch im Normalbetrieb bemerkbar. Einzelne Abgänge liegen dann über ihrem Einstellstrom (A {v['feed_ks_a']} %, B {v['feed_ks_b']} %), und die Transformatoren in B kommen auf {v['load_ks_b0']} % Auslastung. Die Abgänge müssten in diesem Fall neu ausgelegt werden.",
             ),
             (
                 "text",
-                f"Am Leitungsende liegt die kleinste Spannung im Normalbetrieb bei {v['end_a0']} pu (A) und {v['end_b0']} pu (B), nach dem Lastabwurf bei {v['end_b1']} pu. Ohne Lastabwurf läge sie mit {v['end_bfull']} pu unter {v['u_min']} pu.",
+                f"Die niedrigste Spannung am Leitungsende beträgt im Normalbetrieb {v['end_a0']} pu (A) und {v['end_b0']} pu (B), nach dem Lastabwurf {v['end_b1']} pu. Ohne Lastabwurf läge sie bei {v['end_bfull']} pu und damit unter {v['u_min']} pu.",
             ),
         ],
     ),
@@ -398,21 +398,21 @@ pages = [
             ),
             (
                 "text",
-                f"Der Fall mit parallel geschalteten Transformatoren dient nur der Kurzschlussrechnung. Die Schaltgeräte sind mit {v['break_ka']} kA Ausschaltvermögen, {v['peak_cfg']} kA Stoßstrom und {v['bus_1s']} kA für {v['bus_time_s']} s vorgewählt. Der Netzanteil stimmt mit pandapower calc_sc auf weniger als {v['sc_dev']} kA überein; der Motoranteil ist geschätzt.",
+                f"Parallel geschaltete Transformatoren kommen nur in der Kurzschlussrechnung vor. Die vorgewählten Schaltgeräte sind für {v['break_ka']} kA Ausschaltvermögen, {v['peak_cfg']} kA Stoßstrom und {v['bus_1s']} kA über {v['bus_time_s']} s ausgelegt. Das reicht in allen Fällen aus. Der Netzanteil weicht um weniger als {v['sc_dev']} kA von pandapower calc_sc ab, der Motoranteil ist geschätzt.",
             ),
             ("image", "schutz", 155, "Modellkennlinien in Variante B"),
             (
                 "text",
-                f"Bei {v['t_test_ka']} kA betragen die Modellzeiten {v['t10_feeder']} s für den Abgang, {v['t10_coupler']} s für die Kupplung und {v['t10_main']} s für die Einspeisung; im Überlastbereich überlappen sich die Kennlinien von Kupplung und Einspeisung. In A ist der Einspeiseschalter auf {v['ir_main_a']} A eingestellt, seine Kurzzeitstufe beginnt bei {v['pickup_a']} kA; bei {v['t_test_ka']} kA gilt noch die inverse Modellzeit von {v['t10_main_a']} s.",
+                f"Bei {v['t_test_ka']} kA löst im Modell der Abgang nach {v['t10_feeder']} s aus, die Kupplung nach {v['t10_coupler']} s und die Einspeisung nach {v['t10_main']} s. Im Überlastbereich überlappen sich die Kennlinien von Kupplung und Einspeisung. In Variante A ist der Einspeiseschalter auf {v['ir_main_a']} A eingestellt. Seine Kurzzeitstufe beginnt erst bei {v['pickup_a']} kA. Bei {v['t_test_ka']} kA gilt deshalb noch die stromabhängige Modellzeit von {v['t10_main_a']} s.",
             ),
             ("sub", "Leistungsschalter oder gG-Sicherung"),
             (
                 "text",
-                f"Für II / K2 wäre eine gG-Sicherung mit {v['gg_22']} A nötig; ihr großer Prüfstrom von {v['gg_i2_22']} A liegt über dem zulässigen Wert von {v['i2_lim_22']} A. Für I / K3 gilt dasselbe mit {v['gg_13']} A, {v['gg_i2_13']} A und {v['i2_lim_13']} A. Der Auslösestrom I₂ des Leistungsschalters liegt in II / K2 mit {v['ls_i2_22']} A unter {v['i2_lim_22']} A. Deshalb sind für die sechs Abgänge einstellbare Leistungsschalter angesetzt.",
+                f"Für II / K2 wäre eine gG-Sicherung mit {v['gg_22']} A nötig. Ihr großer Prüfstrom liegt mit {v['gg_i2_22']} A über dem zulässigen Wert von {v['i2_lim_22']} A. In I / K3 hat die passende Sicherung mit {v['gg_13']} A einen Prüfstrom von {v['gg_i2_13']} A, zulässig sind dort {v['i2_lim_13']} A. Ein Leistungsschalter hält die Grenze ein, sein Auslösestrom I₂ beträgt in II / K2 nur {v['ls_i2_22']} A. Für alle sechs Abgänge sind deshalb einstellbare Leistungsschalter vorgesehen.",
             ),
             (
                 "text",
-                f"Der kleinste geschätzte Fehlerstrom am Leitungsende beträgt {v['min_end_fault']} kA. Das vereinfachte TN-S-Modell setzt einen gleich großen Schutzleiter voraus. Für eine Freigabe fehlen Schleifenmessungen, Durchlassenergie, Toleranzbänder und Selektivitätstabellen der konkreten Geräte.",
+                f"Am Leitungsende beträgt der kleinste geschätzte Fehlerstrom {v['min_end_fault']} kA. Das vereinfachte TN-S-Modell geht von einem gleich großen Schutzleiter aus. Für eine Freigabe wären Schleifenmessungen, Durchlassenergien, Toleranzbänder und die Selektivitätstabellen der eingesetzten Geräte nötig.",
             ),
         ],
     ),
@@ -422,12 +422,12 @@ pages = [
             ("sub", "Validierung"),
             (
                 "text",
-                f"Die Fixpunktrechnung wird in jedem Betriebsfall mit einem unabhängig aufgebauten pandapower-Netz (Newton-Raphson) nachgerechnet. Die Abweichungen liegen unter {v['dev_u']} pu, {v['dev_i']} A und {v['dev_loss']} kW. Der Vergleich prüft die Lösung der Gleichungen, nicht die angenommenen Betriebsmitteldaten.",
+                f"Jeder Betriebsfall der Fixpunktrechnung wurde mit einem eigens aufgebauten pandapower-Netz (Newton-Raphson) nachgerechnet. Die Abweichungen liegen unter {v['dev_u']} pu, {v['dev_i']} A und {v['dev_loss']} kW. Geprüft ist damit die Rechnung. Ob die angenommenen Betriebsmitteldaten zu einer realen Anlage passen, lässt sich so nicht feststellen.",
             ),
             ("sub", "Grenzen"),
             (
                 "text",
-                "Die Lastliste, die Kabellängen und die Schaltgeräte sind synthetisch. Nicht untersucht sind Motoranlauf, Oberschwingungen, Erdschluss im Mittelspannungsnetz, Selektivität mit Herstellerkennlinien, Erwärmung von Schienen, Kosten und Verfügbarkeit. Die Normen dienen nur zur Einordnung; die Studie ist kein Konformitätsnachweis und keine Ausführungsfreigabe.",
+                "Lastliste, Kabellängen und Schaltgerätedaten sind Annahmen. Nicht untersucht wurden der Motoranlauf, Oberschwingungen, Erdschlüsse im Mittelspannungsnetz, die Selektivität mit Herstellerkennlinien, die Erwärmung von Schienen, Kosten und Verfügbarkeit. Die Normen dienen nur zur Einordnung. Die Studie ist weder ein Konformitätsnachweis noch eine Ausführungsfreigabe.",
             ),
             ("sub", "Quellen"),
             (
@@ -468,7 +468,7 @@ pages = [
             ),
             (
                 "text",
-                "Links und Lizenzen stehen in THIRD_PARTY.md, der Rechenweg in METHODIK.md im Repository.",
+                "Alle Links und Lizenzen stehen im Repository in THIRD_PARTY.md, der Rechenweg in METHODIK.md.",
                 9,
             ),
         ],
