@@ -1,0 +1,186 @@
+{
+  "cable_ampacity": {
+    "source": "Schneider Electric, Planungskompendium Energieverteilung, Abb. G20a",
+    "url": "https://de.electrical-installation.org/dewiki/Bestimmung_des_Leiterquerschnittes_von_Kabeln_und_Leitungen_nach_ihrer_Verlegeart",
+    "accessed": "2026-12-21",
+    "ampacity_a": {
+      "95": 223,
+      "120": 259,
+      "150": 299,
+      "185": 341,
+      "240": 403,
+      "300": 464
+    },
+    "note": "Cu, PVC, 3 belastete Adern, Verlegeart C, 30 °C Luft"
+  },
+  "correction_factors": {
+    "source": "Schneider Electric, Planungskompendium Energieverteilung, Abb. G12 und G16",
+    "url": "https://de.electrical-installation.org/dewiki/Bestimmung_des_Leiterquerschnittes_von_Kabeln_und_Leitungen_nach_ihrer_Verlegeart",
+    "accessed": "2026-12-21",
+    "temperature_35c": 0.94,
+    "temperature_40c": 0.87,
+    "grouping_2_circuits": 0.80,
+    "grouping_4_circuits": 0.65,
+    "note": "Temperaturfaktor für 70-°C-Isolierung und Häufungsfaktor für gebündelte Stromkreise"
+  },
+  "short_circuit_k": {
+    "source": "Schneider Electric, Electrical Installation Guide, Fig. G52",
+    "url": "https://www.electrical-installation.org/enwiki/Verification_of_the_withstand_capabilities_of_cables_under_short-circuit_conditions",
+    "accessed": "2026-12-21",
+    "k_cu_pvc_le_300": 115,
+    "k_cu_pvc_gt_300": 103,
+    "note": "Cu/PVC; k in A·s^0,5/mm²"
+  },
+  "conductor_resistivity": {
+    "source": "Schneider Electric, Electrical Installation Guide, Fig. G38",
+    "url": "https://www.electrical-installation.org/enwiki/3-phase_short-circuit_current_(Isc)_at_any_point_within_a_LV_installation",
+    "accessed": "2026-12-21",
+    "cu_20c": 18.51,
+    "cu_pvc_70c": 22.21,
+    "reactance_ohm_per_km": 0.08,
+    "note": "Projekt 18 (kalt) und 22,5 (warm) liegen jeweils auf der sicheren Seite."
+  },
+  "fuse_gg": {
+    "source": "Schneider Electric, Electrical Installation Guide, Fig. H10",
+    "url": "https://www.electrical-installation.org/enwiki/Elementary_switching_devices",
+    "accessed": "2026-12-21",
+    "i2_factor_above_63a": 1.6,
+    "note": "gG-Sicherung, In > 63 A: großer Prüfstrom I2 = 1,6 In"
+  },
+  "transformer_uk": {
+    "source": "Schneider Electric, Electrical Installation Guide, Fig. G33",
+    "url": "https://www.electrical-installation.org/enwiki/Short-circuit_current_at_the_secondary_terminals_of_a_MV/LV_distribution_transformer",
+    "accessed": "2026-12-21",
+    "uk_cast_resin": 0.06,
+    "note": "Gießharz-Trockentransformator, 50–3.200 kVA, MV ≤ 20 kV"
+  },
+  "transformer_losses": {
+    "source": "Verordnung (EU) Nr. 548/2014, konsolidierte Fassung vom 14.11.2019, Anhang I Tabelle I.2, Trockentransformatoren, Stufe 2 (ab 1.7.2021)",
+    "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:02014R0548-20191114",
+    "accessed": "2026-12-21",
+    "pk_max_w": {
+      "800": 8000,
+      "1250": 11000,
+      "1600": 13000
+    },
+    "p0_max_w": {
+      "800": 1170,
+      "1600": 1980
+    },
+    "note": "ur = Pk/Sr = 1,00 % bei 800 kVA, 0,81 % bei 1.600 kVA; Modell ur = 1 %."
+  },
+  "demand_factors": {
+    "source": "Schneider Electric, Electrical Installation Guide, Estimation of actual maximum kVA demand",
+    "url": "https://www.electrical-installation.org/enwiki/Estimation_of_actual_maximum_kVA_demand",
+    "accessed": "2026-12-21",
+    "ku_motors_typical": 0.75,
+    "ku_ev_charging": 1.0,
+    "ks_assumed_loading": {
+      "2-3": 0.9,
+      "4-5": 0.8,
+      "6-9": 0.7,
+      "10+": 0.6
+    },
+    "ks_motors_le_100kw": 0.8,
+    "ks_motors_gt_100kw": 1.0,
+    "ks_heating_air_conditioning": 1.0,
+    "note": "Die Wahl von ks liegt beim Planer; die Projektwerte sind Annahmen (siehe Methodik)."
+  },
+  "motor_contribution": {
+    "source": "IEC 60909-0, Niederspannungs-Motorgruppen (sekundär: electrical-engineering-portal.com)",
+    "url": "https://electrical-engineering-portal.com/designing-electrical-part-mv-lv-power-substation",
+    "accessed": "2026-12-21",
+    "rx_ratio": 0.42,
+    "locked_rotor_factor": 5,
+    "note": "R/X = 0,42 und I_LR/I_rM = 5 ergeben κ_M ≈ 1,30."
+  },
+  "standards": [
+    {
+      "name": "DIN VDE 0298-4 (VDE 0298-4)",
+      "edition": "2023-06",
+      "status": "gültig mit Berichtigung 1:2023-10; Ausgabe 2013-06 zurückgezogen, Übergangsfrist bis 25.11.2025",
+      "url": "https://www.vde-verlag.de/normen/0200061/din-vde-0298-4-vde-0298-4-2023-06.html"
+    },
+    {
+      "name": "DIN VDE 0100-520 (VDE 0100-520)",
+      "edition": "2023-06",
+      "status": "gültig; ersetzt 2013-06, Übergangsfrist bis 25.11.2025",
+      "url": "https://www.vde-verlag.de/normen/0100652/din-vde-0100-520-vde-0100-520-2023-06.html"
+    },
+    {
+      "name": "DIN VDE 0100-430 (VDE 0100-430)",
+      "edition": "2010-10",
+      "status": "gültig; Entwurf E DIN VDE 0100-430:2021-12",
+      "url": "https://www.vde-verlag.de/normen/0100154/din-vde-0100-430-vde-0100-430-2010-10.html"
+    },
+    {
+      "name": "DIN EN 60909-0 (VDE 0102)",
+      "edition": "2016-12",
+      "status": "gültig mit Berichtigung 1:2019-02; Entwurf E DIN EN IEC 60909-0:2026-04; IEC 60909-0 Ed. 3.0 am 23.07.2026 veröffentlicht",
+      "url": "https://www.dinmedia.de/en/standard/din-en-60909-0/259410088",
+      "iec_url": "https://webstore.iec.ch/en/publication/68454"
+    }
+  ],
+  "assumptions": [
+    {
+      "name": "Netzkurzschlussleistung 20 kV",
+      "value": "120 MVA (Lastfluss, Mindestwert) / 250 MVA (Höchstwert), R/X = 0,1",
+      "reason": "Annahme für das vorgelagerte Netz; der Mindestwert wird im Lastfluss, der Höchstwert im Kurzschlussfall verwendet.",
+      "comparison": "Projekt \"Kurzschluss und Schutzselektivität\" mit 120/180 MVA am 20-kV-Einspeiseknoten."
+    },
+    {
+      "name": "Transformatorauslastung",
+      "value": "≤ 80 % normal, ≤ 100 % nach Umschaltung",
+      "reason": "Erweiterungsreserve im Normalbetrieb.",
+      "comparison": "kein Vergleichswert"
+    },
+    {
+      "name": "Staffelzeit",
+      "value": "0,3 s; MS-Schutz 0,65 s",
+      "reason": "Zeitstaffelung zwischen NS-Einspeiseschalter und MS-Schutz.",
+      "comparison": "kein Vergleichswert"
+    },
+    {
+      "name": "Spannungsgrenzen",
+      "value": "NSHV 0,95–1,05 pu; Endspannung ≥ 0,95 pu; Spannungsfall Abgang ≤ 3 %",
+      "reason": "Planungsband und zulässiger Spannungsfall.",
+      "comparison": "kein Vergleichswert"
+    },
+    {
+      "name": "Leistungsfaktor",
+      "value": "cos φ ≥ 0,95 an der Quelle; Kompensation auf 0,98 in 5-kvar-Stufen (geregelte Anlage)",
+      "reason": "Blindleistungskompensation je aktiver Sammelschiene.",
+      "comparison": "kein Vergleichswert"
+    },
+    {
+      "name": "Schaltgeräte",
+      "value": "50 kA Ausschaltvermögen, 105 kA Stoßstrom, 50 kA für 1 s",
+      "reason": "Vorwahl einer üblichen Baugröße.",
+      "comparison": "kein Vergleichswert"
+    },
+    {
+      "name": "Modellkennlinie",
+      "value": "12 (Ir/I)² s",
+      "reason": "Modellkennlinie für die Schutzzeiten.",
+      "comparison": "kein Vergleichswert"
+    },
+    {
+      "name": "Leistungsschalter",
+      "value": "I₂ = 1,3 Ir",
+      "reason": "Annahme für den Auslösestrom.",
+      "comparison": "kein Vergleichswert"
+    },
+    {
+      "name": "Lastdaten",
+      "value": "Verbraucherliste, Kabellängen und Zweischichtbetrieb synthetisch",
+      "reason": "Fiktiver metallverarbeitender Betrieb ohne reale Messdaten.",
+      "comparison": "kein Vergleichswert"
+    },
+    {
+      "name": "Gleichzeitigkeits- und Ausnutzungsfaktoren",
+      "value": "ku/ks je Verbrauchergruppe",
+      "reason": "Annahmen für einen Zweischichtbetrieb.",
+      "comparison": "Abweichungen von den Vergleichswerten siehe Methodik."
+    }
+  ]
+}

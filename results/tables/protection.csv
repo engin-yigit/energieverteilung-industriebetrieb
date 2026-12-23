@@ -1,0 +1,4 @@
+stage,ir_a,pickup_a,delay_s,time_10ka_s
+feeder,630,3150,0.08,0.08
+coupler,1250,5000,0.2,0.2
+main,1250,7500,0.35,0.35
